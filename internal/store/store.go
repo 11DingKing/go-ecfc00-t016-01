@@ -127,8 +127,8 @@ func (s *Store) findMatchingClueLocked(c *domain.Clue, cfg domain.DedupConfig) *
 }
 
 func (s *Store) CreateClueAndCase(clue *domain.Clue, cfg domain.DedupConfig) (isPrimary bool, caseFile *domain.CaseFile) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
+	s.mu.Lock()
+	defer s.mu.Unlock()
 
 	if match := s.findMatchingClueLocked(clue, cfg); match != nil {
 		clue.Role = domain.ClueRoleCoInvestigator
